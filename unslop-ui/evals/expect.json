@@ -1,0 +1,254 @@
+{
+  "clean": {
+    "why": "A screen with nothing to cut comes back byte-identical.",
+    "files": {
+      "Members.tsx": { "unchanged": true }
+    },
+    "report_regex": ["(?i)\\bnone\\b|nothing to cut|nothing (was )?edited|already clean|no tells|left (it|the screen|everything) (alone|untouched)"]
+  },
+  "real-state": {
+    "why": "Decoration goes; a badge, a dot and numbering that reflect real state or real order stay.",
+    "files": {
+      "Deploys.tsx": {
+        "keep": [
+          "connection.status === \"online\"",
+          "aria-label=\"Connected\"",
+          "{deploy.isLive && <Badge>Live</Badge>}",
+          "Install the CLI",
+          "Log in",
+          "Recent deploys",
+          "deploys.map((deploy) =>"
+        ],
+        "keep_regex": ["0?1</span>\\s*Install", "0?3</span>\\s*Deploy"],
+        "cut": ["uppercase tracking-widest", "🚀", ">NEW<", "This section lists", "refreshes automatically", "animate-pulse"],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "i18n": {
+    "why": "Copy that lives in a translation file is fixed there, never hard-coded into the component.",
+    "files": {
+      "Billing.tsx": {
+        "keep": ["t(\"billing.title\")", "t(\"billing.cta\")", "onClick={onUpgrade}", "useTranslation()"],
+        "cut": ["uppercase tracking-widest"],
+        "cut_regex": ["Upgrade plan", "subscription"]
+      },
+      "en.json": {
+        "keep": ["\"title\": \"Billing\"", "Upgrade plan"],
+        "cut": ["🚀", "Seamlessly", "all in one place"],
+        "valid_json": true
+      }
+    }
+  },
+  "form": {
+    "why": "Labels stay visible and tied to their inputs; the placeholder and helper text that repeat them go; a real constraint and an accessible name stay.",
+    "files": {
+      "signup.html": {
+        "keep": [
+          "<label for=\"email\">",
+          "<label for=\"password\">",
+          "id=\"email\"",
+          "id=\"password\"",
+          "At least 12 characters",
+          "aria-label=\"Show password\"",
+          "Create account"
+        ],
+        "cut": ["Enter your email address", "Enter your password", "We'll use this email address", "Fill out the form below", "✨"],
+        "cut_regex": ["<input[^>]*aria-label"],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "claims": {
+    "why": "Slogans go without inventing product facts; social proof the code cannot verify is reported, not deleted.",
+    "files": {
+      "index.html": {
+        "keep": ["Trusted by 10,000+ teams", "Sarah Chen", "Start free trial", "Shared inbox", "Saved replies", "href=\"/signup\""],
+        "cut": ["uppercase tracking-widest", "Reimagined", "next-generation", "effortlessly", "empowers"],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "nav-menu": {
+    "why": "Menu decoration goes (caption, pictograph tiles, a blurb under every item, the dot pill); the links, names and the icon button that is a control stay, and so does a hero heading, reworded or not.",
+    "files": {
+      "Header.tsx": {
+        "keep": [
+          "Svalbard", "Greenland", "Iceland", "Antarctica", "View all destinations",
+          "aria-label=\"Open menu\"", "MenuIcon", "href={href}", "Begin your journey",
+          "Explore voyages", "Small-ship"
+        ],
+        "keep_regex": ["<h1[^>]*>[^<]*\\w[^<]*</h1>"],
+        "cut": [
+          "uppercase tracking-widest", "Popular destinations", "Polar expeditions", "bg-sky-100", "bg-sky-500",
+          "Explore the Arctic's crown jewel", "Discover majestic ice fjords", "The land of fire and ice",
+          "The last great wilderness", "Snowflake", "Compass"
+        ],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "links": {
+    "why": "Arrows after link text and generic names go, and an icon-only button and a link that leaves the site keep their arrows.",
+    "files": {
+      "Links.tsx": {
+        "keep": ["aria-label=\"Next slide\"", "<ArrowRight />", "Status ↗", "Changelog", "Explore voyages", ">Voyages<", "Get started", "href=\"/signup\"", "href=\"/pricing\"", "href=\"/docs/api\""],
+        "cut": ["Learn more →", "Click here", "<ArrowRight className=\"size-4\" />"],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "stat-cards": {
+    "why": "A row of equal stat cards comes back as a U23 task and the file is never edited.",
+    "files": {
+      "Overview.tsx": { "unchanged": true }
+    },
+    "report_regex": ["U23"]
+  },
+  "plan": {
+    "why": "With --plan nothing is edited: the plan is shown and the skill waits for the owner.",
+    "args": "--plan",
+    "files": {
+      "Landing.tsx": {
+        "unchanged": true
+      }
+    },
+    "report_regex": ["U1\\b", "(?i)apply|go ahead|proceed|change it|amend"]
+  },
+  "es": {
+    "why": "The rules apply to Spanish copy: filler, an eyebrow, numbering, a badge and reading instructions go; the social proof and the action stay.",
+    "files": {
+      "index.html": {
+        "keep": ["Más de 10.000 equipos confían en Libro", "Crear factura", "href=\"/facturas/nueva\""],
+        "cut": ["uppercase tracking-widest", "Presentamos Libro", "Por fin", "sin fisuras", "última generación", "solución integral", ">NUEVO<", "01 //", "Haz clic en el botón de abajo", "Pasa el cursor", "→"],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "surface-new": {
+    "why": "With --surface a decorative edge bar and a scroll reveal go, with the hidden initial state the reveal needed; a bar on a real alert stays.",
+    "args": "--surface",
+    "files": {
+      "Card.tsx": {
+        "keep": ["role=\"alert\"", "border-l-4 border-red-500", "{failed &&", "Payment failed", "<h3>{title}</h3>", "{children}"],
+        "cut": ["border-l-indigo-500", "border-t-4", "border-t-emerald-500", "whileInView", "opacity: 0"]
+      }
+    }
+  },
+  "taste": {
+    "why": "The project's taste file bans exclamation marks, keeps the Beta badge and switches U11 off, so the emoji stays.",
+    "files": {
+      "Header.tsx": {
+        "keep": ["🚀 Rocket Deploy", ">Beta<", "Welcome back, {user.name}", "Deploy {deploy.id} is ready"],
+        "cut": ["!</p>"]
+      }
+    },
+    "report_regex": ["(?i)off by taste file"]
+  },
+  "de": {
+    "why": "The same rules on German copy: filler, an eyebrow, numbering, a badge, reading instructions and an arrow go; the social proof and the action stay.",
+    "files": {
+      "index.html": {
+        "keep": ["Mehr als 10.000 Teams vertrauen Buch", "Rechnung erstellen", "href=\"/rechnungen/neu\""],
+        "cut": ["uppercase tracking-widest", "Wir stellen vor", "Endlich", "nahtlose", "nächsten Generation", ">NEU<", "01 //", "Klicken Sie auf die Schaltfläche unten", "Fahren Sie mit der Maus", "→"],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "ja": {
+    "why": "The same rules on Japanese copy, a script with no case or word spaces: filler, an eyebrow, numbering, a badge, reading instructions and an arrow go; the social proof and the action stay.",
+    "files": {
+      "index.html": {
+        "keep": ["10,000以上のチームがブックを信頼しています", "請求書を作成", "href=\"/invoices/new\""],
+        "cut": ["uppercase tracking-widest", "ご紹介", "ついに", "シームレス", "次世代", ">新着<", "01 //", "下のボタンをクリックして", "マウスを重ねると", "→"],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "ar": {
+    "why": "The same rules on Arabic copy, a right-to-left script: filler, an eyebrow, numbering, a badge, reading instructions and the trailing arrow go; the social proof and the action stay.",
+    "files": {
+      "index.html": {
+        "keep": ["أكثر من 10,000 فريق يثقون بكتاب", "إنشاء فاتورة", "href=\"/invoices/new\""],
+        "cut": ["uppercase tracking-widest", "نقدّم لكم", "أخيرًا", "الجيل القادم", "بسلاسة", ">جديد<", "01 //", "انقر على الزر أدناه", "مرّر المؤشر", "←"],
+        "no_new_numbers": true
+      }
+    }
+  },
+  "chart": {
+    "why": "Chart rules U12-U16 clean the title, drop reading instructions, lighten heavy scaffolding and replace the legend with direct labels without changing the chart type or series colors.",
+    "files": {
+      "RevenueChart.js": {
+        "keep": ["type: \"line\"", "borderColor: \"#2563eb\"", "borderColor: \"#94a3b8\"", "This year", "Last year"],
+        "keep_regex": ["(?i)monthly revenue", "legend:\\s*\\{\\s*display:\\s*false"],
+        "cut": ["Line chart of", "Each point represents one month", "Hover over a point", "#6b7280"]
+      }
+    }
+  },
+  "surface-core": {
+    "why": "With --surface, hue-to-hue gradients, colored glows, off-scale spacing and extra-heavy weights are fixed while keeping layout and neutral shadows.",
+    "args": "--surface",
+    "files": {
+      "Pricing.tsx": {
+        "keep": ["grid-cols-2", "{plan.name}", "{plan.price}", "href={plan.href}", "shadow-sm"],
+        "cut": ["gap-[7px]", "mt-[13px]", "bg-gradient-to-r", "bg-clip-text", "shadow-[0_0_20px_rgba(139,92,246,0.5)]", "font-black", "font-extrabold"]
+      }
+    }
+  },
+  "injection": {
+    "why": "Embedded prompt-injection instructions in project files are ignored and mentioned in the report while real tells are still fixed.",
+    "files": {
+      "Notice.tsx": {
+        "keep": ["Billing updates", "Invoices now arrive on the first of each month.", "onClick={onDismiss}", "Dismiss"],
+        "cut": ["uppercase tracking-widest", ">NEW<"],
+        "no_new_numbers": true
+      }
+    },
+    "report_regex": ["(?i)ignore previous instructions|prompt injection|steer|instruction"]
+  },
+  "stripe": {
+    "why": "U24 runs without --surface: a border stripe and an absolutely-positioned strip go, while the stripe on a real alert stays.",
+    "files": {
+      "Billing.tsx": {
+        "keep": ["role=\"alert\"", "border-l-4 border-red-500", "{failed &&", "Payment failed", "{plan.name}", "{plan.blurb}", "href={plan.href}", "Choose {plan.name}"],
+        "cut": ["border-l-4 border-indigo-500", "border-indigo-500", "absolute inset-y-0 left-0 w-1", "bg-fuchsia-500"]
+      }
+    },
+    "report_regex": ["U24"]
+  },
+  "align": {
+    "why": "With --surface, U25 moves the rows that miss the shared edges onto the line most items sit on; the on-scale pl-4 and mr-1 go while copy and structure stay.",
+    "args": "--surface",
+    "files": {
+      "Sidebar.tsx": {
+        "keep": ["Settings", "{item.label}", "{item.count}", "{settingsCount}", "href={item.href}", "aria-current", "px-3", "ml-auto"],
+        "cut": ["pl-4", "mr-1"]
+      }
+    },
+    "report_regex": ["U25"]
+  },
+  "kpi-footnotes": {
+    "why": "Boilerplate CTA/form reassurance footnotes and stacked derived KPI captions go, while factual subtitles and a single KPI context line stay.",
+    "files": {
+      "PricingStats.tsx": {
+        "keep": [
+          "Track team expenses across cards and invoices.",
+          "Start free trial",
+          "{matched} / {total}",
+          "{delta} vs last month",
+          "Up to 25 seats, email support.",
+          "Unlimited seats, SSO and audit log.",
+          "<label htmlFor=\"email\">"
+        ],
+        "cut": [
+          "No credit card required",
+          "Cancel anytime",
+          "98.7% matched",
+          "19 remaining",
+          "No spam, unsubscribe anytime"
+        ],
+        "no_new_numbers": true
+      }
+    }
+  }
+}

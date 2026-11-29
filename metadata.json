@@ -1,0 +1,6 @@
+{
+  "name": "Panel Bazaar",
+  "description": "Panel Bazaar BD Android host app for storefront, wallet topups, license vault, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Panel Bazaar</string>
+    <string name="setup_title">Panel Bazaar BD</string>
+    <string name="setup_subtitle">Connect your Supabase backend to run the bundled app with the redesigned Admin Panel, or load your live website URL inside the emulator.</string>
+    <string name="mode_bundled">Bundled App</string>
+    <string name="mode_live_url">Live Website</string>
+    <string name="helper_bundled_mode">Runs the built-in offline bundle (includes the updated Admin Panel, sortable tables, and local thumbnail upload) directly with your Supabase credentials.</string>
+    <string name="helper_live_mode">Loads your deployed Netlify or custom HTTPS site inside the Android emulator WebView.</string>
+    <string name="label_supabase_url">Supabase Project URL</string>
+    <string name="hint_supabase_url">https://your-project-ref.supabase.co</string>
+    <string name="label_supabase_key">Supabase Anon Key</string>
+    <string name="hint_supabase_key">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…</string>
+    <string name="label_live_url">Live Website URL</string>
+    <string name="hint_live_url">https://your-site.netlify.app</string>
+    <string name="error_invalid_supabase">Enter a valid https:// Supabase URL and Anon Key.</string>
+    <string name="error_invalid_live_url">Enter a valid https:// website URL.</string>
+    <string name="action_launch">Save &amp; Launch App</string>
+    <string name="action_launch_admin">Launch Admin Panel</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_open_admin">Admin</string>
+    <string name="action_home">Home</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_reload">Reload</string>
+    <string name="desc_open_admin">Open Admin Panel</string>
+    <string name="desc_home">Go to Storefront Home</string>
+    <string name="desc_settings">Connection Settings</string>
+    <string name="desc_reload">Reload Page</string>
+    <string name="status_bundled_mode">Bundled</string>
+    <string name="status_live_mode">Live URL</string>
+</resources>

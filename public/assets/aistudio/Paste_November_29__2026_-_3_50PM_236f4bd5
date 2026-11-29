@@ -1,0 +1,2597 @@
+[
+  {
+    "section": "1_tables_and_columns",
+    "target": "announcements",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "title",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "message",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 4,
+          "name": "type",
+          "type": "text",
+          "default": "'info'::text",
+          "nullable": "YES"
+        },
+        {
+          "pos": 5,
+          "name": "is_active",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "YES"
+        },
+        {
+          "pos": 6,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "YES"
+        }
+      ],
+      "approx_rows": 0
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "bundle_components",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "bundle_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "package_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        }
+      ],
+      "approx_rows": 0
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "categories",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "name",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "slug",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 4,
+          "name": "sort_order",
+          "type": "integer",
+          "default": "0",
+          "nullable": "YES"
+        },
+        {
+          "pos": 5,
+          "name": "is_active",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "YES"
+        },
+        {
+          "pos": 6,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "YES"
+        }
+      ],
+      "approx_rows": 5
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "custom_bundles",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "name",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "description",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 4,
+          "name": "price",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 5,
+          "name": "is_active",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "pos": 6,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ],
+      "approx_rows": 0
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "order_items",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "order_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "stock_item_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        }
+      ],
+      "approx_rows": 3
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "orders",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "source",
+          "type": "USER-DEFINED",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 4,
+          "name": "package_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 5,
+          "name": "bundle_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 6,
+          "name": "amount_paid",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 7,
+          "name": "stat",
+          "type": "USER-DEFINED",
+          "default": "'pending'::order_status",
+          "nullable": "NO"
+        },
+        {
+          "pos": 8,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 9,
+          "name": "delivered_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        }
+      ],
+      "approx_rows": 3
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "packages",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "product_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "days",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 4,
+          "name": "price",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 5,
+          "name": "is_active",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        }
+      ],
+      "approx_rows": 84
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "products",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "name",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "description",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 4,
+          "name": "category",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 5,
+          "name": "image_url",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 6,
+          "name": "is_active",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "pos": 7,
+          "name": "sort_order",
+          "type": "integer",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "pos": 8,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 9,
+          "name": "setup_video_url",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 10,
+          "name": "category_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ],
+      "approx_rows": 34
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "site_settings",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "key",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "value",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 3,
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "YES"
+        }
+      ],
+      "approx_rows": 0
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "stock_items",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "package_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "item_type",
+          "type": "USER-DEFINED",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 4,
+          "name": "key_value",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 5,
+          "name": "username",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 6,
+          "name": "password",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 7,
+          "name": "notes",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 8,
+          "name": "is_sold",
+          "type": "boolean",
+          "default": "false",
+          "nullable": "NO"
+        },
+        {
+          "pos": 9,
+          "name": "sold_to",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 10,
+          "name": "sold_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 11,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ],
+      "approx_rows": 1397
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "stock_requests",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "product_name",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 4,
+          "name": "note",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 5,
+          "name": "stat",
+          "type": "USER-DEFINED",
+          "default": "'open'::request_status",
+          "nullable": "NO"
+        },
+        {
+          "pos": 6,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 7,
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ],
+      "approx_rows": 0
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "topup_sessions",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "amount",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 4,
+          "name": "vt_session_id",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 5,
+          "name": "merchant_order_id",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 6,
+          "name": "txn_id",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 7,
+          "name": "mfs_type",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 8,
+          "name": "status",
+          "type": "USER-DEFINED",
+          "default": "'pending'::topup_status",
+          "nullable": "NO"
+        },
+        {
+          "pos": 9,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 10,
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        }
+      ],
+      "approx_rows": 6
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "transactions",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": "uuid_generate_v4()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "user_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "type",
+          "type": "USER-DEFINED",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 4,
+          "name": "amount",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 5,
+          "name": "balance_after",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 6,
+          "name": "ref_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 7,
+          "name": "note",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 8,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ],
+      "approx_rows": 3
+    }
+  },
+  {
+    "section": "1_tables_and_columns",
+    "target": "users",
+    "details": {
+      "columns": [
+        {
+          "pos": 1,
+          "name": "id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 2,
+          "name": "email",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "pos": 3,
+          "name": "display_name",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "pos": 4,
+          "name": "balance",
+          "type": "numeric",
+          "default": "'1000'::numeric",
+          "nullable": "NO"
+        },
+        {
+          "pos": 5,
+          "name": "role",
+          "type": "text",
+          "default": "'user'::text",
+          "nullable": "NO"
+        },
+        {
+          "pos": 6,
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "pos": 7,
+          "name": "referrer_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ],
+      "approx_rows": 1
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "announcements",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "bundle_components",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "categories",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "custom_bundles",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "order_items",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 1
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "orders",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 1
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "packages",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "products",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "site_settings",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "stock_items",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "stock_requests",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 4
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "topup_sessions",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "transactions",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 2
+    }
+  },
+  {
+    "section": "2_rls_status",
+    "target": "users",
+    "details": {
+      "rls_forced": false,
+      "rls_enabled": true,
+      "policy_count": 4
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "announcements -> admin manages announcements",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "announcements",
+      "using": "is_admin()",
+      "policy": "admin manages announcements",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "announcements -> anyone reads active announcements",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "announcements",
+      "using": "(is_active = true)",
+      "policy": "anyone reads active announcements",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "bundle_components -> admin manages bundle components",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "bundle_components",
+      "using": "is_admin()",
+      "policy": "admin manages bundle components",
+      "permissive": "PERMISSIVE",
+      "with_check": "is_admin()"
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "bundle_components -> anyone reads bundle components",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "bundle_components",
+      "using": "true",
+      "policy": "anyone reads bundle components",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "categories -> admin manages categories",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "categories",
+      "using": "is_admin()",
+      "policy": "admin manages categories",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "categories -> anyone reads active categories",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "categories",
+      "using": "(is_active = true)",
+      "policy": "anyone reads active categories",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "custom_bundles -> admin manages bundles",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "custom_bundles",
+      "using": "is_admin()",
+      "policy": "admin manages bundles",
+      "permissive": "PERMISSIVE",
+      "with_check": "is_admin()"
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "custom_bundles -> anyone reads active bundles",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "custom_bundles",
+      "using": "(is_active = true)",
+      "policy": "anyone reads active bundles",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "order_items -> user sees own order items",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "order_items",
+      "using": "(EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_items.order_id) AND (o.user_id = auth.uid()))))",
+      "policy": "user sees own order items",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "orders -> user sees own orders",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "orders",
+      "using": "(auth.uid() = user_id)",
+      "policy": "user sees own orders",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "packages -> admin manages packages",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "packages",
+      "using": "is_admin()",
+      "policy": "admin manages packages",
+      "permissive": "PERMISSIVE",
+      "with_check": "is_admin()"
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "packages -> anyone reads active packages",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "packages",
+      "using": "(is_active = true)",
+      "policy": "anyone reads active packages",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "products -> admin manages products",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "products",
+      "using": "is_admin()",
+      "policy": "admin manages products",
+      "permissive": "PERMISSIVE",
+      "with_check": "is_admin()"
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "products -> anyone reads active products",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "products",
+      "using": "(is_active = true)",
+      "policy": "anyone reads active products",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "site_settings -> admin manages settings",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "site_settings",
+      "using": "is_admin()",
+      "policy": "admin manages settings",
+      "permissive": "PERMISSIVE",
+      "with_check": "is_admin()"
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "site_settings -> anyone reads settings",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "site_settings",
+      "using": "true",
+      "policy": "anyone reads settings",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "stock_items -> admin manages stock",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "stock_items",
+      "using": "is_admin()",
+      "policy": "admin manages stock",
+      "permissive": "PERMISSIVE",
+      "with_check": "is_admin()"
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "stock_items -> user sees own stock",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "stock_items",
+      "using": "(sold_to = auth.uid())",
+      "policy": "user sees own stock",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "stock_requests -> admin sees all requests",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "stock_requests",
+      "using": "is_admin()",
+      "policy": "admin sees all requests",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "stock_requests -> admin updates requests",
+    "details": {
+      "cmd": "UPDATE",
+      "roles": [
+        "public"
+      ],
+      "table": "stock_requests",
+      "using": "is_admin()",
+      "policy": "admin updates requests",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "stock_requests -> user inserts own requests",
+    "details": {
+      "cmd": "INSERT",
+      "roles": [
+        "public"
+      ],
+      "table": "stock_requests",
+      "using": null,
+      "policy": "user inserts own requests",
+      "permissive": "PERMISSIVE",
+      "with_check": "(auth.uid() = user_id)"
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "stock_requests -> user sees own requests",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "stock_requests",
+      "using": "(auth.uid() = user_id)",
+      "policy": "user sees own requests",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "topup_sessions -> admin sees all topups",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "topup_sessions",
+      "using": "is_admin()",
+      "policy": "admin sees all topups",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "topup_sessions -> user sees own topups",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "topup_sessions",
+      "using": "(auth.uid() = user_id)",
+      "policy": "user sees own topups",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "transactions -> admin manages transactions",
+    "details": {
+      "cmd": "ALL",
+      "roles": [
+        "public"
+      ],
+      "table": "transactions",
+      "using": "is_admin()",
+      "policy": "admin manages transactions",
+      "permissive": "PERMISSIVE",
+      "with_check": "is_admin()"
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "transactions -> user sees own transactions",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "transactions",
+      "using": "(auth.uid() = user_id)",
+      "policy": "user sees own transactions",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "users -> admin sees all users",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "users",
+      "using": "is_admin()",
+      "policy": "admin sees all users",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "users -> admin updates users",
+    "details": {
+      "cmd": "UPDATE",
+      "roles": [
+        "public"
+      ],
+      "table": "users",
+      "using": "is_admin()",
+      "policy": "admin updates users",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "users -> user sees own row",
+    "details": {
+      "cmd": "SELECT",
+      "roles": [
+        "public"
+      ],
+      "table": "users",
+      "using": "(auth.uid() = id)",
+      "policy": "user sees own row",
+      "permissive": "PERMISSIVE",
+      "with_check": null
+    }
+  },
+  {
+    "section": "3_rls_policies",
+    "target": "users -> user updates own row",
+    "details": {
+      "cmd": "UPDATE",
+      "roles": [
+        "public"
+      ],
+      "table": "users",
+      "using": "(auth.uid() = id)",
+      "policy": "user updates own row",
+      "permissive": "PERMISSIVE",
+      "with_check": "((auth.uid() = id) AND (role = ( SELECT users_1.role\n   FROM users users_1\n  WHERE (users_1.id = auth.uid()))) AND (balance = ( SELECT users_1.balance\n   FROM users users_1\n  WHERE (users_1.id = auth.uid()))))"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:add_balance (PUBLIC)",
+    "details": {
+      "grantee": "PUBLIC",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "add_balance",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:add_balance (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "add_balance",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:handle_new_user (PUBLIC)",
+    "details": {
+      "grantee": "PUBLIC",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "handle_new_user",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:handle_new_user (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "handle_new_user",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:handle_new_user (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "handle_new_user",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:is_admin (PUBLIC)",
+    "details": {
+      "grantee": "PUBLIC",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "is_admin",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:is_admin (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "is_admin",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:is_admin (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "is_admin",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:process_action (PUBLIC)",
+    "details": {
+      "grantee": "PUBLIC",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "process_action",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:process_action (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "process_action",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:process_action (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "process_action",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:purchase_package (PUBLIC)",
+    "details": {
+      "grantee": "PUBLIC",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "purchase_package",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:purchase_package (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "purchase_package",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "function:purchase_package (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "object_name": "purchase_package",
+      "object_type": "function"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:announcements (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "announcements",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:announcements (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "announcements",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:bundle_components (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "bundle_components",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:bundle_components (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "bundle_components",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:categories (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "categories",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:categories (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "categories",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:custom_bundles (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "custom_bundles",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:custom_bundles (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "custom_bundles",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:order_items (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "order_items",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:order_items (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "order_items",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:orders (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "orders",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:orders (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "orders",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:packages (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "packages",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:packages (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "packages",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:products (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "products",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:products (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "products",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:site_settings (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "site_settings",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:site_settings (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "site_settings",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:stock_items (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "stock_items",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:stock_items (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "stock_items",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:stock_requests (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "stock_requests",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:stock_requests (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "stock_requests",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:topup_sessions (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "topup_sessions",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:topup_sessions (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "topup_sessions",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:transactions (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "transactions",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:transactions (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "transactions",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:users (anon)",
+    "details": {
+      "grantee": "anon",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "users",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "4_grants",
+    "target": "table:users (authenticated)",
+    "details": {
+      "grantee": "authenticated",
+      "privileges": [
+        "DELETE",
+        "INSERT",
+        "REFERENCES",
+        "SELECT",
+        "TRIGGER",
+        "TRUNCATE",
+        "UPDATE"
+      ],
+      "object_name": "users",
+      "object_type": "table"
+    }
+  },
+  {
+    "section": "5_functions",
+    "target": "add_balance",
+    "details": {
+      "args": "p_user_id uuid, p_amount numeric, p_topup_id uuid",
+      "language": "plpgsql",
+      "definition": "CREATE OR REPLACE FUNCTION public.add_balance(p_user_id uuid, p_amount numeric, p_topup_id uuid)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\nDECLARE\n  v_new_balance numeric(12,2);\nBEGIN\n  -- Idempotency check: already processed?\n  IF EXISTS (\n    SELECT 1 FROM public.transactions\n    WHERE ref_id = p_topup_id::text\n  ) THEN\n    RETURN; -- Already processed, skip\n  END IF;\n\n  UPDATE public.users\n  SET balance = balance + p_amount\n  WHERE id = p_user_id\n  RETURNING balance INTO v_new_balance;\n\n  INSERT INTO public.transactions (user_id, type, amount, balance_after, ref_id, note)\n  VALUES (p_user_id, 'topup', p_amount, v_new_balance, p_topup_id::text, 'Wallet top-up completed');\nEND;\n$function$\n",
+      "security_definer": true
+    }
+  },
+  {
+    "section": "5_functions",
+    "target": "handle_new_user",
+    "details": {
+      "args": "",
+      "language": "plpgsql",
+      "definition": "CREATE OR REPLACE FUNCTION public.handle_new_user()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\nBEGIN\n  INSERT INTO public.users (id, email, display_name, balance, role)\n  VALUES (\n    new.id,\n    new.email,\n    COALESCE(new.raw_user_meta_data->>'display_name', split_part(new.email, '@', 1)),\n    0.00,\n    'user'\n  )\n  ON CONFLICT (id) DO NOTHING;\n  RETURN new;\nEND;\n$function$\n",
+      "security_definer": true
+    }
+  },
+  {
+    "section": "5_functions",
+    "target": "is_admin",
+    "details": {
+      "args": "",
+      "language": "sql",
+      "definition": "CREATE OR REPLACE FUNCTION public.is_admin()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\nAS $function$\n  select exists (\n    select 1 from public.users\n    where id = auth.uid() and role = 'admin'\n  );\n$function$\n",
+      "security_definer": true
+    }
+  },
+  {
+    "section": "5_functions",
+    "target": "process_action",
+    "details": {
+      "args": "p_action text, p_data jsonb DEFAULT '{}'::jsonb",
+      "language": "plpgsql",
+      "definition": "CREATE OR REPLACE FUNCTION public.process_action(p_action text, p_data jsonb DEFAULT '{}'::jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\ndeclare\n  v_uid            uuid;\n  v_result         jsonb;\n  v_package_id     uuid;\n  v_bundle_id      uuid;\n  v_amount         numeric(10,2);\n  v_price          numeric(10,2);\n  v_balance        numeric(12,2);\n  v_balance_after  numeric(12,2);\n  v_stock_id       uuid;\n  v_order_id       uuid;\n  v_session_id     uuid;\n  v_components     uuid[];\n  v_comp_id        uuid;\n  v_delivered      jsonb[];\n  v_item           jsonb;\n  v_name_text      text;\n  v_is_admin       boolean;\nbegin\n  -- ১. auth.uid() দিয়ে user নিশ্চিত করো\n  v_uid := auth.uid();\n  if v_uid is null then\n    raise exception 'NOT_AUTHENTICATED';\n  end if;\n\n  -- ২. admin কিনা check\n  select (role = 'admin') into v_is_admin\n  from public.users where id = v_uid;\n\n  -- ══════════════════════════════════════════════\n  -- balance — শুধু ব্যালেন্স দেখো (lock ছাড়া)\n  -- ══════════════════════════════════════════════\n  if p_action = 'balance' then\n    select balance into v_balance\n    from public.users where id = v_uid;\n    return jsonb_build_object('success', true, 'balance', v_balance);\n\n  -- ══════════════════════════════════════════════\n  -- my_orders — purchase history\n  -- ══════════════════════════════════════════════\n  elsif p_action = 'my_orders' then\n    select jsonb_agg(\n      jsonb_build_object(\n        'order_id',    o.id,\n        'source',      o.source,\n        'amount_paid', o.amount_paid,\n        'status',      o.status,\n        'created_at',  o.created_at,\n        'delivered_at',o.delivered_at,\n        'package_name', case when o.source = 'package'\n          then (\n            select pr.name || ' · ' || pk.days || 'd'\n            from public.packages pk\n            join public.products pr on pr.id = pk.product_id\n            where pk.id = o.package_id\n          )\n          else (\n            select name from public.custom_bundles where id = o.bundle_id\n          )\n        end,\n        'items', (\n          select jsonb_agg(jsonb_build_object(\n            'item_type',   si.item_type,\n            'key_value',   si.key_value,\n            'username',    si.username,\n            'password',    si.password,\n            'notes',       si.notes,\n            'product_name',sub_pr.name,\n            'days',        sub_pk.days\n          ))\n          from public.order_items oi\n          join public.stock_items si  on si.id  = oi.stock_item_id\n          join public.packages sub_pk on sub_pk.id = si.package_id\n          join public.products sub_pr on sub_pr.id = sub_pk.product_id\n          where oi.order_id = o.id\n        )\n      )\n      order by o.created_at desc\n    ) into v_result\n    from public.orders o\n    where o.user_id = v_uid;\n\n    return jsonb_build_object(\n      'success', true,\n      'orders',  coalesce(v_result, '[]'::jsonb)\n    );\n\n  -- ══════════════════════════════════════════════\n  -- my_transactions — লেনদেন হিস্ট্রি\n  -- ══════════════════════════════════════════════\n  elsif p_action = 'my_transactions' then\n    select jsonb_agg(\n      jsonb_build_object(\n        'id',           t.id,\n        'type',         t.type,\n        'amount',       t.amount,\n        'balance_after',t.balance_after,\n        'note',         t.note,\n        'created_at',   t.created_at\n      )\n      order by t.created_at desc\n    ) into v_result\n    from public.transactions t\n    where t.user_id = v_uid;\n\n    return jsonb_build_object(\n      'success',      true,\n      'transactions', coalesce(v_result, '[]'::jsonb)\n    );\n\n  -- ══════════════════════════════════════════════\n  -- my_topups — topup session হিস্ট্রি\n  -- ══════════════════════════════════════════════\n  elsif p_action = 'my_topups' then\n    select jsonb_agg(\n      jsonb_build_object(\n        'id',         ts.id,\n        'amount',     ts.amount,\n        'status',     ts.status,\n        'mfs_type',   ts.mfs_type,\n        'txn_id',     ts.txn_id,\n        'created_at', ts.created_at,\n        'completed_at',ts.completed_at\n      )\n      order by ts.created_at desc\n    ) into v_result\n    from public.topup_sessions ts\n    where ts.user_id = v_uid;\n\n    return jsonb_build_object(\n      'success', true,\n      'topups',  coalesce(v_result, '[]'::jsonb)\n    );\n\n  -- ══════════════════════════════════════════════\n  -- stock_request — user নতুন product চাইছে\n  -- ══════════════════════════════════════════════\n  elsif p_action = 'stock_request' then\n    if (p_data->>'product_name') is null then\n      raise exception 'PRODUCT_NAME_REQUIRED';\n    end if;\n\n    insert into public.stock_requests (user_id, product_name, note)\n    values (v_uid, p_data->>'product_name', p_data->>'note');\n\n    return jsonb_build_object('success', true, 'action', 'stock_request');\n\n  -- ══════════════════════════════════════════════\n  -- buy_package — balance check → stock lock → deliver\n  -- ══════════════════════════════════════════════\n  elsif p_action = 'buy_package' then\n    v_package_id := (p_data->>'package_id')::uuid;\n    if v_package_id is null then\n      raise exception 'PACKAGE_ID_REQUIRED';\n    end if;\n\n    -- balance lock\n    select balance into v_balance\n    from public.users\n    where id = v_uid\n    for update;\n\n    -- package চেক\n    select price into v_price\n    from public.packages\n    where id = v_package_id and is_active = true;\n\n    if v_price is null then\n      raise exception 'PACKAGE_NOT_FOUND';\n    end if;\n\n    -- balance চেক\n    if v_balance < v_price then\n      raise exception 'INSUFFICIENT_BALANCE';\n    end if;\n\n    -- stock lock (race condition safe)\n    select id into v_stock_id\n    from public.stock_items\n    where package_id = v_package_id and is_sold = false\n    order by created_at asc\n    limit 1\n    for update skip locked;\n\n    if v_stock_id is null then\n      raise exception 'OUT_OF_STOCK';\n    end if;\n\n    -- balance কাটো\n    v_balance_after := v_balance - v_price;\n    update public.users set balance = v_balance_after where id = v_uid;\n\n    -- stock mark sold\n    update public.stock_items\n    set is_sold = true, sold_to = v_uid, sold_at = now()\n    where id = v_stock_id;\n\n    -- order তৈরি\n    insert into public.orders\n      (user_id, source, package_id, amount_paid, status, delivered_at)\n    values\n      (v_uid, 'package', v_package_id, v_price, 'delivered', now())\n    returning id into v_order_id;\n\n    insert into public.order_items (order_id, stock_item_id)\n    values (v_order_id, v_stock_id);\n\n    insert into public.transactions\n      (user_id, type, amount, balance_after, ref_id, note)\n    values\n      (v_uid, 'purchase', -v_price, v_balance_after, v_order_id, 'Package purchase');\n\n    -- delivered item return\n    select jsonb_build_object(\n      'item_type',   si.item_type,\n      'key_value',   si.key_value,\n      'username',    si.username,\n      'password',    si.password,\n      'notes',       si.notes,\n      'product_name',pr.name,\n      'days',        pk.days\n    ) into v_item\n    from public.stock_items si\n    join public.packages pk on pk.id = si.package_id\n    join public.products pr on pr.id = pk.product_id\n    where si.id = v_stock_id;\n\n    return jsonb_build_object(\n      'success',   true,\n      'action',    'buy_package',\n      'order_id',  v_order_id,\n      'balance',   v_balance_after,\n      'delivered', jsonb_build_array(v_item)\n    );\n\n  -- ══════════════════════════════════════════════\n  -- buy_bundle — race condition fixed, একই loop-এ check+buy\n  -- ══════════════════════════════════════════════\n  elsif p_action = 'buy_bundle' then\n    v_bundle_id := (p_data->>'bundle_id')::uuid;\n    if v_bundle_id is null then\n      raise exception 'BUNDLE_ID_REQUIRED';\n    end if;\n\n    -- bundle + components\n    select b.price, array_agg(bc.package_id)\n    into v_price, v_components\n    from public.custom_bundles b\n    join public.bundle_components bc on bc.bundle_id = b.id\n    where b.id = v_bundle_id and b.is_active = true\n    group by b.id, b.price;\n\n    if v_price is null then raise exception 'BUNDLE_NOT_FOUND'; end if;\n    if v_components is null then raise exception 'BUNDLE_EMPTY'; end if;\n\n    -- balance lock\n    select balance into v_balance\n    from public.users where id = v_uid\n    for update;\n\n    if v_balance < v_price then\n      raise exception 'INSUFFICIENT_BALANCE';\n    end if;\n\n    -- balance কাটো আগে\n    v_balance_after := v_balance - v_price;\n    update public.users set balance = v_balance_after where id = v_uid;\n\n    -- order তৈরি\n    select name into v_name_text\n    from public.custom_bundles where id = v_bundle_id;\n\n    insert into public.orders\n      (user_id, source, bundle_id, amount_paid, status, delivered_at)\n    values\n      (v_uid, 'bundle', v_bundle_id, v_price, 'delivered', now())\n    returning id into v_order_id;\n\n    insert into public.transactions\n      (user_id, type, amount, balance_after, ref_id, note)\n    values\n      (v_uid, 'purchase', -v_price, v_balance_after,\n       v_order_id, 'Bundle: ' || coalesce(v_name_text, ''));\n\n    -- প্রতিটা component — check আর buy একসাথে\n    v_delivered := '{}'::jsonb[];\n    foreach v_comp_id in array v_components loop\n      select id into v_stock_id\n      from public.stock_items\n      where package_id = v_comp_id and is_sold = false\n      order by created_at asc\n      limit 1\n      for update skip locked;\n\n      if v_stock_id is null then\n        -- stock নেই — পুরো transaction rollback\n        raise exception 'OUT_OF_STOCK';\n      end if;\n\n      update public.stock_items\n      set is_sold = true, sold_to = v_uid, sold_at = now()\n      where id = v_stock_id;\n\n      insert into public.order_items (order_id, stock_item_id)\n      values (v_order_id, v_stock_id);\n\n      select jsonb_build_object(\n        'item_type',   si.item_type,\n        'key_value',   si.key_value,\n        'username',    si.username,\n        'password',    si.password,\n        'notes',       si.notes,\n        'product_name',pr.name,\n        'days',        pk.days\n      ) into v_item\n      from public.stock_items si\n      join public.packages pk on pk.id = si.package_id\n      join public.products pr on pr.id = pk.product_id\n      where si.id = v_stock_id;\n\n      v_delivered := array_append(v_delivered, v_item);\n    end loop;\n\n    return jsonb_build_object(\n      'success',   true,\n      'action',    'buy_bundle',\n      'order_id',  v_order_id,\n      'balance',   v_balance_after,\n      'delivered', coalesce(\n        (select jsonb_agg(j) from (select unnest(v_delivered) as j) x),\n        '[]'::jsonb\n      )\n    );\n\n  -- ══════════════════════════════════════════════\n  -- topup_manual — শুধু ADMIN করতে পারবে\n  -- user সরাসরি balance নিতে পারবে না\n  -- ══════════════════════════════════════════════\n  elsif p_action = 'topup_manual' then\n    if not v_is_admin then\n      raise exception 'ADMIN_ONLY';\n    end if;\n\n    v_amount := (p_data->>'amount')::numeric;\n    if v_amount is null or v_amount <= 0 then\n      raise exception 'INVALID_AMOUNT';\n    end if;\n\n    -- target user (admin অন্য user-কেও topup দিতে পারবে)\n    declare\n      v_target_uid uuid;\n    begin\n      v_target_uid := coalesce(\n        (p_data->>'target_user_id')::uuid,\n        v_uid\n      );\n\n      insert into public.topup_sessions\n        (user_id, amount, merchant_order_id, txn_id, mfs_type, status)\n      values\n        (v_target_uid, v_amount,\n         'manual-' || gen_random_uuid()::text,\n         p_data->>'txn_id', p_data->>'mfs_type', 'pending')\n      returning id into v_session_id;\n\n      perform public.add_balance(v_target_uid, v_amount, v_session_id);\n\n      select balance into v_balance_after\n      from public.users where id = v_target_uid;\n\n      return jsonb_build_object(\n        'success', true,\n        'action',  'topup_manual',\n        'amount',  v_amount,\n        'balance', v_balance_after\n      );\n    end;\n\n  else\n    raise exception 'UNKNOWN_ACTION: %', p_action;\n  end if;\nend;\n$function$\n",
+      "security_definer": true
+    }
+  },
+  {
+    "section": "5_functions",
+    "target": "purchase_package",
+    "details": {
+      "args": "package_id_param uuid",
+      "language": "plpgsql",
+      "definition": "CREATE OR REPLACE FUNCTION public.purchase_package(package_id_param uuid)\n RETURNS stock_items\n LANGUAGE plpgsql\n SECURITY DEFINER\nAS $function$\nDECLARE\n  v_user_id uuid;\n  v_pkg_price numeric(12,2);\n  v_user_balance numeric(12,2);\n  v_stock_record public.stock_items;\n  v_order_id uuid;\n  v_referrer_id uuid;\n  v_ref_bonus numeric(12,2);\nBEGIN\n  v_user_id := auth.uid();\n  IF v_user_id IS NULL THEN\n    RAISE EXCEPTION 'Unauthorized request. Please log in.';\n  END IF;\n\n  SELECT price INTO v_pkg_price\n  FROM public.packages\n  WHERE id = package_id_param AND is_active = true;\n\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'Package not found or is currently inactive.';\n  END IF;\n\n  SELECT balance, referrer_id INTO v_user_balance, v_referrer_id\n  FROM public.users\n  WHERE id = v_user_id\n  FOR UPDATE;\n\n  IF v_user_balance < v_pkg_price THEN\n    RAISE EXCEPTION 'Insufficient wallet balance. Please add funds.';\n  END IF;\n\n  SELECT * INTO v_stock_record\n  FROM public.stock_items\n  WHERE package_id = package_id_param AND is_sold = false\n  ORDER BY created_at ASC\n  LIMIT 1\n  FOR UPDATE SKIP LOCKED;\n\n  IF v_stock_record.id IS NULL THEN\n    RAISE EXCEPTION 'This package is currently out of stock.';\n  END IF;\n\n  UPDATE public.users\n  SET balance = balance - v_pkg_price\n  WHERE id = v_user_id;\n\n  UPDATE public.stock_items\n  SET is_sold = true, sold_to = v_user_id, sold_at = now()\n  WHERE id = v_stock_record.id;\n\n  v_stock_record.is_sold := true;\n  v_stock_record.sold_to := v_user_id;\n  v_stock_record.sold_at := now();\n\n  INSERT INTO public.orders (user_id, source, package_id, amount_paid, stat, delivered_at)\n  VALUES (v_user_id, 'package', package_id_param, v_pkg_price, 'delivered', now())\n  RETURNING id INTO v_order_id;\n\n  INSERT INTO public.order_items (order_id, stock_item_id)\n  VALUES (v_order_id, v_stock_record.id);\n\n  INSERT INTO public.transactions (user_id, type, amount, balance_after, note)\n  VALUES (v_user_id, 'purchase', -v_pkg_price, v_user_balance - v_pkg_price, 'Package purchased');\n\n  IF v_referrer_id IS NOT NULL AND EXISTS (SELECT 1 FROM public.users WHERE id = v_referrer_id) THEN\n    v_ref_bonus := round(v_pkg_price * 0.05, 2);\n    IF v_ref_bonus > 0 THEN\n      UPDATE public.users SET balance = balance + v_ref_bonus WHERE id = v_referrer_id;\n      INSERT INTO public.transactions (user_id, type, amount, balance_after, note)\n      SELECT v_referrer_id, 'bonus', v_ref_bonus, balance, 'Referral bonus commission'\n      FROM public.users WHERE id = v_referrer_id;\n    END IF;\n  END IF;\n\n  RETURN v_stock_record;\nEND;\n$function$\n",
+      "security_definer": true
+    }
+  },
+  {
+    "section": "6_triggers",
+    "target": "auth.users -> on_auth_user_created",
+    "details": {
+      "table": "users",
+      "events": [
+        "INSERT"
+      ],
+      "schema": "auth",
+      "timing": "AFTER",
+      "trigger": "on_auth_user_created",
+      "statement": "EXECUTE FUNCTION handle_new_user()"
+    }
+  },
+  {
+    "section": "7_constraints",
+    "target": "announcements",
+    "details": [
+      {
+        "def": "CHECK ((type = ANY (ARRAY['info'::text, 'warning'::text, 'emergency'::text])))",
+        "name": "announcements_type_check",
+        "type": "c"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "announcements_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "bundle_components",
+    "details": [
+      {
+        "def": "FOREIGN KEY (bundle_id) REFERENCES custom_bundles(id) ON DELETE CASCADE",
+        "name": "bundle_components_bundle_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "FOREIGN KEY (package_id) REFERENCES packages(id) ON DELETE CASCADE",
+        "name": "bundle_components_package_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "bundle_components_pkey",
+        "type": "p"
+      },
+      {
+        "def": "UNIQUE (bundle_id, package_id)",
+        "name": "bundle_components_bundle_id_package_id_key",
+        "type": "u"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "categories",
+    "details": [
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "categories_pkey",
+        "type": "p"
+      },
+      {
+        "def": "UNIQUE (name)",
+        "name": "categories_name_key",
+        "type": "u"
+      },
+      {
+        "def": "UNIQUE (slug)",
+        "name": "categories_slug_key",
+        "type": "u"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "custom_bundles",
+    "details": [
+      {
+        "def": "CHECK ((price > (0)::numeric))",
+        "name": "custom_bundles_price_check",
+        "type": "c"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "custom_bundles_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "order_items",
+    "details": [
+      {
+        "def": "FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE",
+        "name": "order_items_order_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "FOREIGN KEY (stock_item_id) REFERENCES stock_items(id)",
+        "name": "order_items_stock_item_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "order_items_pkey",
+        "type": "p"
+      },
+      {
+        "def": "UNIQUE (order_id, stock_item_id)",
+        "name": "order_items_order_id_stock_item_id_key",
+        "type": "u"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "orders",
+    "details": [
+      {
+        "def": "CHECK ((((source = 'package'::order_source) AND (package_id IS NOT NULL)) OR ((source = 'bundle'::order_source) AND (bundle_id IS NOT NULL))))",
+        "name": "source_fk",
+        "type": "c"
+      },
+      {
+        "def": "FOREIGN KEY (bundle_id) REFERENCES custom_bundles(id)",
+        "name": "orders_bundle_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "FOREIGN KEY (package_id) REFERENCES packages(id) ON DELETE SET NULL",
+        "name": "orders_package_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "FOREIGN KEY (user_id) REFERENCES users(id)",
+        "name": "orders_user_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "orders_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "packages",
+    "details": [
+      {
+        "def": "FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE",
+        "name": "packages_product_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "packages_pkey",
+        "type": "p"
+      },
+      {
+        "def": "UNIQUE (product_id, days)",
+        "name": "packages_product_id_days_key",
+        "type": "u"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "products",
+    "details": [
+      {
+        "def": "FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL",
+        "name": "fk_products_category",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "products_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "site_settings",
+    "details": [
+      {
+        "def": "PRIMARY KEY (key)",
+        "name": "site_settings_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "stock_items",
+    "details": [
+      {
+        "def": "CHECK (((key_value IS NOT NULL) OR (username IS NOT NULL) OR (notes IS NOT NULL)))",
+        "name": "at_least_one_payload",
+        "type": "c"
+      },
+      {
+        "def": "FOREIGN KEY (package_id) REFERENCES packages(id) ON DELETE CASCADE",
+        "name": "stock_items_package_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "FOREIGN KEY (sold_to) REFERENCES users(id)",
+        "name": "stock_items_sold_to_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "stock_items_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "stock_requests",
+    "details": [
+      {
+        "def": "FOREIGN KEY (user_id) REFERENCES users(id)",
+        "name": "stock_requests_user_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "stock_requests_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "topup_sessions",
+    "details": [
+      {
+        "def": "CHECK ((amount > (0)::numeric))",
+        "name": "topup_sessions_amount_check",
+        "type": "c"
+      },
+      {
+        "def": "FOREIGN KEY (user_id) REFERENCES users(id)",
+        "name": "topup_sessions_user_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "topup_sessions_pkey",
+        "type": "p"
+      },
+      {
+        "def": "UNIQUE (merchant_order_id)",
+        "name": "topup_sessions_merchant_order_id_key",
+        "type": "u"
+      },
+      {
+        "def": "UNIQUE (vt_session_id)",
+        "name": "topup_sessions_vt_session_id_key",
+        "type": "u"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "transactions",
+    "details": [
+      {
+        "def": "FOREIGN KEY (user_id) REFERENCES users(id)",
+        "name": "transactions_user_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "transactions_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "7_constraints",
+    "target": "users",
+    "details": [
+      {
+        "def": "CHECK ((balance >= (0)::numeric))",
+        "name": "users_balance_check",
+        "type": "c"
+      },
+      {
+        "def": "CHECK ((role = ANY (ARRAY['user'::text, 'admin'::text])))",
+        "name": "users_role_check",
+        "type": "c"
+      },
+      {
+        "def": "FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "users_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "FOREIGN KEY (referrer_id) REFERENCES users(id)",
+        "name": "users_referrer_id_fkey",
+        "type": "f"
+      },
+      {
+        "def": "PRIMARY KEY (id)",
+        "name": "users_pkey",
+        "type": "p"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "announcements",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX announcements_pkey ON public.announcements USING btree (id)",
+        "name": "announcements_pkey"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "bundle_components",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX bundle_components_bundle_id_package_id_key ON public.bundle_components USING btree (bundle_id, package_id)",
+        "name": "bundle_components_bundle_id_package_id_key"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX bundle_components_pkey ON public.bundle_components USING btree (id)",
+        "name": "bundle_components_pkey"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "categories",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX categories_name_key ON public.categories USING btree (name)",
+        "name": "categories_name_key"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)",
+        "name": "categories_pkey"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX categories_slug_key ON public.categories USING btree (slug)",
+        "name": "categories_slug_key"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "custom_bundles",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX custom_bundles_pkey ON public.custom_bundles USING btree (id)",
+        "name": "custom_bundles_pkey"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "order_items",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX order_items_order_id_stock_item_id_key ON public.order_items USING btree (order_id, stock_item_id)",
+        "name": "order_items_order_id_stock_item_id_key"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)",
+        "name": "order_items_pkey"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "orders",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)",
+        "name": "orders_pkey"
+      },
+      {
+        "def": "CREATE INDEX orders_user_id_created_at_idx ON public.orders USING btree (user_id, created_at DESC)",
+        "name": "orders_user_id_created_at_idx"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "packages",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX packages_pkey ON public.packages USING btree (id)",
+        "name": "packages_pkey"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX packages_product_id_days_key ON public.packages USING btree (product_id, days)",
+        "name": "packages_product_id_days_key"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "products",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX products_pkey ON public.products USING btree (id)",
+        "name": "products_pkey"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "site_settings",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX site_settings_pkey ON public.site_settings USING btree (key)",
+        "name": "site_settings_pkey"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "stock_items",
+    "details": [
+      {
+        "def": "CREATE INDEX stock_items_package_id_idx ON public.stock_items USING btree (package_id) WHERE (is_sold = false)",
+        "name": "stock_items_package_id_idx"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX stock_items_pkey ON public.stock_items USING btree (id)",
+        "name": "stock_items_pkey"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "stock_requests",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX stock_requests_pkey ON public.stock_requests USING btree (id)",
+        "name": "stock_requests_pkey"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "topup_sessions",
+    "details": [
+      {
+        "def": "CREATE INDEX topup_sessions_merchant_order_id_idx ON public.topup_sessions USING btree (merchant_order_id)",
+        "name": "topup_sessions_merchant_order_id_idx"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX topup_sessions_merchant_order_id_key ON public.topup_sessions USING btree (merchant_order_id)",
+        "name": "topup_sessions_merchant_order_id_key"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX topup_sessions_pkey ON public.topup_sessions USING btree (id)",
+        "name": "topup_sessions_pkey"
+      },
+      {
+        "def": "CREATE INDEX topup_sessions_user_id_status_idx ON public.topup_sessions USING btree (user_id, status)",
+        "name": "topup_sessions_user_id_status_idx"
+      },
+      {
+        "def": "CREATE UNIQUE INDEX topup_sessions_vt_session_id_key ON public.topup_sessions USING btree (vt_session_id)",
+        "name": "topup_sessions_vt_session_id_key"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "transactions",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX transactions_pkey ON public.transactions USING btree (id)",
+        "name": "transactions_pkey"
+      },
+      {
+        "def": "CREATE INDEX transactions_user_id_created_at_idx ON public.transactions USING btree (user_id, created_at DESC)",
+        "name": "transactions_user_id_created_at_idx"
+      }
+    ]
+  },
+  {
+    "section": "8_indexes",
+    "target": "users",
+    "details": [
+      {
+        "def": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)",
+        "name": "users_pkey"
+      }
+    ]
+  },
+  {
+    "section": "9_auth_stats",
+    "target": "users",
+    "details": {
+      "approx_rows": 1
+    }
+  }
+]
